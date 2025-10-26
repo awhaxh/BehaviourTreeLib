@@ -15,25 +15,29 @@ The project demonstrates dynamic AI behaviour through player and enemy agents in
 ---
 
 ## Project Structure
-```
-├── BehaviourTree/
-│   ├── include/
-│   │   ├── Core/
-│   │   │   ├── Node.h
-│   │   │   └── Composite.h
-│   │   ├── Nodes/
-│   │   │   ├── ControlFlowNodes/  (e.g., C_Sequence.h, C_Selector.h)
-│   │   │   ├── DecoratorNodes/    (e.g., D_Inverter.h)
-│   │   │   └── LeafNodes/         (e.g., L_Attack.h)
-│   │   ├── System/
-│   │   │   ├── Agent.h            (The entity interacting with the tree)
-│   │   │   └── Blackboard.h       (The shared data store)
-│   │   └── BehaviourTree.h        (Main library interface & includes precompiled header directives)
-│   ├── src/
-│   │   └── BehaviourTree.cpp      (Core library implementation)
-│   └── CMakeLists.txt             (Build logic for BehaviourTreeLib)
-├── CMakeLists.txt                 (Top-level project configuration)
-└── README.md                      (Project documentation)
+```                  
+├── BehaviourTree
+│   ├── CMakeLists.txt              (Build logic for BehaviourTree)
+│   ├── include
+│   │   ├── BehaviourTree.h         (Main library interface & includes precompiled header directives)
+│   │   ├── Core
+│   │   │   ├── Composite.h         (Composite node definitions)
+│   │   │   └── Node.h              (Base node class)
+│   │   ├── Nodes
+│   │   │   ├── Control Flow Nodes  (Composite nodes: Sequence, Selector)
+│   │   │   ├── Decorator Nodes     (Nodes that modify a single child)
+│   │   │   └── Leaf Nodes          (Action and Condition nodes)
+│   │   │       ├── Action Nodes
+│   │   │       └── Condition Nodes
+│   │   └── System
+│   │       ├── Agent.h             (The entity interacting with the tree)
+│   │       └── Blackboard.h        (The shared data store)
+│   └── src
+│       └── BehaviourTree.cpp       (Core library implementation)
+├── CMakeLists.txt                  (Top-level project configuration)
+├── CMakePresets.json
+├── LICENSE                         (Project license)
+└── README.md                       (Project documentation)
 ```
 ---
 
